@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>FAH MotionForge</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png">
+  <style>
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #080a12;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1c2438;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .badge-logo {
+      width: 24px; height: 24px; border-radius: 6px;
+      object-fit: cover; display: block;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .title { font-size: 13px; font-weight: 800; color: #ffffff; }
+    .version {
+      font-size: 10px; color: #38bdf8; background: rgba(56, 189, 248, 0.12);
+      padding: 2px 6px; border-radius: 9999px; font-weight: 700;
+    }
+    .card {
+      background: #0d111d; border: 1px solid #1c2438; border-radius: 9px;
+      padding: 10px; margin-bottom: 9px;
+    }
+    .card-title {
+      font-size: 10px; font-weight: 700; color: #94a3b8;
+      text-transform: uppercase; margin-bottom: 7px;
+    }
+    .action-btn {
+      width: 100%; padding: 8px 10px; border-radius: 6px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; margin-bottom: 6px;
+    }
+    .action-btn:last-child { margin-bottom: 0; }
+    .btn-current { background: #059669; color: white; border: 1px solid #34d399; }
+    .btn-flow { background: #4f46e5; color: white; }
+    .btn-aistudio { background: #0284c7; color: white; }
+    .btn-studio { background: #141a2e; color: #93c5fd; border: 1px solid #243050; }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 0; font-size: 11px; border-bottom: 1px solid #151c2f;
+    }
+    .row:last-child { border-bottom: none; }
+    .status-badge {
+      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 9999px;
+    }
+    .status-online { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+    .status-offline { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .res-btn {
+      padding: 6px; border-radius: 6px; font-size: 10.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid #1e2640; background: #080a12; color: #94a3b8;
+    }
+    .res-btn.active { background: #4f46e5; border-color: #6366f1; color: white; }
+    .folder-input {
+      width: 100%; background: #070910; border: 1px solid #1e2640;
+      border-radius: 6px; padding: 6px 8px; font-size: 10.5px; color: #38bdf8;
+      font-family: monospace; box-sizing: border-box; outline: none;
+      margin-top: 3px; margin-bottom: 6px;
+    }
+    .btn-pick {
+      width: 100%; padding: 6px; background: #141a2e; border: 1px solid #243050;
+      color: #93c5fd; border-radius: 6px; font-size: 10px; font-weight: 600; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="FAH MotionForge" class="badge-logo" />
+      <div class="title">FAH MOTIONFORGE</div>
+    </div>
+    <div class="version">v1.4.0</div>
+  </div>
+
+  <!-- Tab Aktif Saat Ini (Anti Pindah Tab — Side Panel Native) -->
+  <div id="active-tab-card" class="card" style="display: none; border-color: rgba(16,185,129,0.5);">
+    <div id="active-tab-title" class="card-title" style="color: #34d399;">TAB AKTIF</div>
+    <button id="btn-dock-current-tab" class="action-btn btn-current">
+      <span id="btn-dock-current-label">📌 Buka Side Panel Samping (Aman)</span>
+    </button>
+  </div>
+
+  <!-- Tautan Website Real-Time -->
+  <div class="card" style="border-color: rgba(56,189,248,0.35);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <span class="card-title" style="margin: 0;">Link Website Studio</span>
+      <span id="bridge-status" class="status-badge status-offline">Belum Terhubung</span>
+    </div>
+    <input id="studio-url-input" class="folder-input" type="text" placeholder="https://my-cont0ohclonev1.vercel.app" />
+    <div class="res-grid">
+      <button id="btn-save-studio-url" class="btn-pick" style="background: #0284c7; color: white; border: none;">🔗 Hubungkan Link</button>
+      <button id="btn-open-studio" class="btn-pick">🌐 Buka Website</button>
+    </div>
+    <div id="link-hint" style="font-size: 9.5px; color: #64748b; margin-top: 5px;">
+      Otomatis mengenali & menyambung real-time saat website FAH MotionForge dibuka.
+    </div>
+  </div>
+
+  <!-- Navigasi Panel Google & Side Panel Native -->
+  <div class="card">
+    <div class="card-title">Buka Tab & Side Panel Aman</div>
+    <button id="btn-open-aistudio" class="action-btn btn-aistudio">🔊 Buka AI Studio TTS + Side Panel</button>
+    <button id="btn-open-flow" class="action-btn btn-flow">🎨 Buka Google Flow + Side Panel</button>
+  </div>
+
+  <!-- Pengaturan Resolusi Google Flow -->
+  <div class="card">
+    <div class="card-title">Resolusi Unduhan Google Flow</div>
+    <div class="res-grid">
+      <button id="btn-res-1k" class="res-btn active">1K (Default)</button>
+      <button id="btn-res-2k" class="res-btn">2K (Upscale)</button>
+    </div>
+  </div>
+
+  <!-- Sakelar Otomasi & Status Tab -->
+  <div class="card">
+    <div class="row">
+      <span style="font-weight: 700;">Otomasi Antrean</span>
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <span id="badge-master-switch" class="status-badge status-online">AKTIF</span>
+        <input type="checkbox" id="master-switch" checked style="width: 16px; height: 16px; cursor: pointer;" />
+      </div>
+    </div>
+    <div class="row">
+      <span>Tab AI Studio TTS</span>
+      <span id="aistudio-status" class="status-badge status-offline">Belum Terbuka</span>
+    </div>
+    <div class="row">
+      <span>Tab Google Flow</span>
+      <span id="flow-status" class="status-badge status-offline">Belum Terbuka</span>
+    </div>
+  </div>
+
+  <!-- Folder Unduhan Lokal -->
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+      <div class="card-title" style="margin: 0;">Folder Simpan Lokal (Dalam Ekstensi)</div>
+      <button id="btn-reset-folders" style="background: none; border: none; color: #94a3b8; font-size: 9.5px; cursor: pointer; padding: 0;">↺ Reset</button>
+    </div>
+    <input type="file" id="picker-img-hidden" webkitdirectory directory style="display: none;" />
+    <input type="file" id="picker-aud-hidden" webkitdirectory directory style="display: none;" />
+
+    <div style="margin-bottom: 8px;">
+      <div style="font-size: 10px; color: #cbd5e1;">Folder Audio (AI Studio):</div>
+      <input id="aud-folder" class="folder-input" type="text" placeholder="fah-motionforge-v1.4.0/FAH_Studio/audio" />
+      <button id="btn-pick-aud" class="btn-pick">📁 Pilih Folder Ekstensi / FAH_Studio</button>
+    </div>
+
+    <div>
+      <div style="font-size: 10px; color: #cbd5e1;">Folder Gambar (Flow):</div>
+      <input id="img-folder" class="folder-input" type="text" placeholder="fah-motionforge-v1.4.0/FAH_Studio/gambar" />
+      <button id="btn-pick-img" class="btn-pick">📁 Pilih Folder Ekstensi / FAH_Studio</button>
+    </div>
+
+    <div style="font-size: 9px; color: #64748b; margin-top: 6px; line-height: 1.35;">
+      Otomatis masuk ke folder <b>FAH_Studio</b> di dalam paket ekstensi tanpa membuat folder baru di File Manager.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

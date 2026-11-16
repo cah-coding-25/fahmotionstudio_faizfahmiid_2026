@@ -1,0 +1,6 @@
+FOLDER GAMBAR KHUSUS (.PNG / .JPG) — FAH MOTIONFORGE v1.4.0
+===========================================================
+Aturan Ketat Jalur Data Gambar:
+1. Hanya berkas gambar asli (.png, .jpg, .jpeg, .webp) berdimensi valid yang akan dibaca, disesuaikan durasinya mengikuti audio WAV, dan diunggah otomatis ke Website FAH MotionForge.
+2. Berkas HTML, .crdownload, .tmp, atau file korup ditolak secara otomatis.
+3. Anda dapat memilih folder ini melalui tombol "Pilih Folder Sendiri" di panel ekstensi Google Flow maupun di menu "Hubungkan Folder FAH_Studio" pada Website Studio agar penyimpanan lokal, ekstensi, dan website tersinkron 100%.

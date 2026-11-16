@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="fah-studio-app" content="true" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/Glossy_Gradient_Play_Ribbon_Icon_e3277752.png" />
+    <link rel="shortcut icon" type="image/png" href="/assets/aistudio/Glossy_Gradient_Play_Ribbon_Icon_e3277752.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/Glossy_Gradient_Play_Ribbon_Icon_e3277752.png" />
+    <title>FAH MotionForge</title>
+    <meta name="description" content="FAH MotionForge — Platform produksi video dan naskah AI sekuensial profesional dengan alur paralel gambar Google Flow dan suara Google AI Studio TTS, timeline multi-track, dan render video." />
+    <meta property="og:title" content="FAH MotionForge" />
+    <meta property="og:image" content="/assets/aistudio/Glossy_Gradient_Play_Ribbon_Icon_e3277752.png" />
+    <meta property="og:description" content="FAH MotionForge — Platform produksi video dan naskah AI sekuensial profesional dengan alur paralel gambar Google Flow dan suara Google AI Studio TTS, timeline multi-track, dan render video." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('fah_theme');
+          if (t === 'light') {
+            document.documentElement.classList.add('light');
+            document.documentElement.dataset.theme = 'light';
+          } else {
+            document.documentElement.classList.remove('light');
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-purple-600 selection:text-white overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

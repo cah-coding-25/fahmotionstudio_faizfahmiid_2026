@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>FAH MotionForge — Side Panel</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #080a12;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .header {
+      padding: 11px 13px;
+      background: #0d111d;
+      border-bottom: 1px solid #1c2438;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .title { font-size: 12.5px; font-weight: 800; color: #38bdf8; letter-spacing: 0.3px; }
+    .subtitle { font-size: 9.5px; color: #64748b; }
+    .badge {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 9999px;
+    }
+    .badge-on { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .badge-off { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .btn-sm {
+      background: #171c2d;
+      border: 1px solid #2b3552;
+      color: #cbd5e1;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .content {
+      flex: 1;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: #0d111d;
+      border: 1px solid #1c2438;
+      border-radius: 8px;
+      padding: 9px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .card-title { font-size: 9.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+    .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .res-btn {
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #1e2640;
+      background: #090c15;
+      color: #94a3b8;
+    }
+    .res-btn.active {
+      background: #4f46e5;
+      border-color: #6366f1;
+      color: #ffffff;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 7px 9px;
+      background: #0284c7;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary.indigo { background: #4f46e5; }
+    .path-box {
+      font-size: 9.5px;
+      font-family: monospace;
+      color: #38bdf8;
+      margin-top: 6px;
+      background: #070910;
+      padding: 5px 6px;
+      border-radius: 4px;
+      border: 1px solid #161e30;
+      word-break: break-all;
+      line-height: 1.35;
+    }
+    .quote-box {
+      font-size: 10px;
+      color: #94a3b8;
+      background: #070910;
+      padding: 6px;
+      border-radius: 5px;
+      border: 1px solid #161e30;
+      max-height: 54px;
+      overflow-y: auto;
+    }
+    .steps { display: flex; flex-direction: column; gap: 5px; font-size: 10px; }
+    .step-row { display: flex; align-items: center; gap: 7px; color: #64748b; }
+    .step-dot { width: 6px; height: 6px; border-radius: 50%; background: #475569; flex-shrink: 0; }
+    .console-box {
+      background: #05070c;
+      border: 1px solid #141a2b;
+      border-radius: 5px;
+      padding: 6px;
+      font-family: monospace;
+      font-size: 9px;
+      color: #22d3ee;
+      overflow-y: auto;
+      max-height: 150px;
+      min-height: 90px;
+      line-height: 1.4;
+    }
+    .quota-banner {
+      display: none;
+      background: rgba(120, 53, 15, 0.35);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 8px;
+      padding: 9px;
+      font-size: 10px;
+      color: #fde68a;
+      line-height: 1.4;
+    }
+    .footer {
+      padding: 9px 13px;
+      background: #0d111d;
+      border-top: 1px solid #1c2438;
+      display: flex;
+      gap: 7px;
+      position: sticky;
+      bottom: 0;
+    }
+    .btn-foot {
+      flex: 1;
+      padding: 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="FAH MotionForge" class="logo" />
+      <div>
+        <div id="sp-mode-title" class="title">FAH MOTIONFORGE</div>
+        <div id="sp-mode-sub" class="subtitle">Native Chrome Side Panel • Aman Anti-Deteksi</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <span id="sp-status-badge" class="badge badge-on">AKTIF</span>
+      <button id="sp-btn-power" class="btn-sm">Matikan</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div id="sp-quota-banner" class="quota-banner">
+      <div style="font-weight: 800; color: #fbbf24; margin-bottom: 3px;">⚠ KUOTA HARIAN AI STUDIO HABIS</div>
+      <div id="sp-quota-text">Kuota harian gratis Google AI Studio terdeteksi habis. Antrean website dijeda otomatis dengan aman.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Status Koneksi Tab</span>
+        <span id="sp-bridge-badge" class="badge badge-off">Memeriksa...</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 10px; color: #cbd5e1; margin-bottom: 4px;">
+        <span>AI Studio TTS: <b id="sp-aistudio-state" style="color:#94a3b8;">—</b></span>
+        <span>Google Flow: <b id="sp-flow-state" style="color:#94a3b8;">—</b></span>
+      </div>
+      <div class="card-head" style="margin-top: 7px; margin-bottom: 5px;">
+        <span class="card-title">Resolusi Google Flow</span>
+        <span id="sp-res-badge" style="font-size: 9px; font-weight: 800; color: #a5b4fc;">1K</span>
+      </div>
+      <div class="res-grid">
+        <button id="sp-btn-res-1k" class="res-btn active">1K (Default)</button>
+        <button id="sp-btn-res-2k" class="res-btn">2K (Upscale)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Folder Wajib FAH_Studio</span>
+        <button id="sp-btn-reset-dir" style="background:none;border:none;font-size:9px;color:#94a3b8;cursor:pointer;padding:0;">↺ Default</button>
+      </div>
+      <button id="sp-btn-pick-folder" class="btn-primary indigo">
+        📁 Hubungkan Folder Ekstensi / FAH_Studio
+      </button>
+      <div id="sp-folder-label" class="path-box">
+        Audio: fah-motionforge-v1.4.0/FAH_Studio/audio<br/>
+        Gambar: fah-motionforge-v1.4.0/FAH_Studio/gambar
+      </div>
+      <div id="sp-handle-status" style="font-size: 9px; color: #64748b; margin-top: 4px; line-height: 1.3;">
+        Default otomatis mengarahkan unduhan ke folder <b>FAH_Studio/audio</b> & <b>FAH_Studio/gambar</b> tanpa mengotori folder Downloads.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Antrean Saat Ini</span>
+        <span id="sp-job-badge" style="font-size: 8.5px; font-weight: 800; color: #38bdf8; background: rgba(56,189,248,0.12); padding: 1px 6px; border-radius: 4px;">MENUNGGU</span>
+      </div>
+      <div id="sp-scene-title" style="font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 4px;">
+        Siap menerima perintah dari website
+      </div>
+      <div id="sp-quote-box" class="quote-box">Menunggu tugas antrean adegan...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title" style="color:#38bdf8;">Proses Otomatis</span>
+        <span id="sp-step-counter" style="font-size: 9.5px; font-weight: 800; color: #38bdf8; font-family: monospace;">0/5</span>
+      </div>
+      <div class="steps">
+        <div id="sp-step-1" class="step-row"><span class="step-dot"></span><span id="sp-step-1-txt">1. Tempel teks / prompt</span></div>
+        <div id="sp-step-2" class="step-row"><span class="step-dot"></span><span id="sp-step-2-txt">2. Jalankan generasi (Trusted Input)</span></div>
+        <div id="sp-step-3" class="step-row"><span class="step-dot"></span><span id="sp-step-3-txt">3. Tunggu selesai dibuat</span></div>
+        <div id="sp-step-4" class="step-row"><span class="step-dot"></span><span id="sp-step-4-txt">4. Unduh valid ke FAH_Studio</span></div>
+        <div id="sp-step-5" class="step-row"><span class="step-dot"></span><span id="sp-step-5-txt">5. Kirim & sinkron ke Website</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="flex:1; display:flex; flex-direction:column;">
+      <div class="card-head">
+        <span class="card-title">Log Aktivitas</span>
+        <button id="sp-btn-clear" style="background:none;border:none;font-size:9px;font-weight:700;color:#38bdf8;cursor:pointer;">Bersihkan</button>
+      </div>
+      <div id="sp-console-box" class="console-box">
+        <div>Side Panel native aktif — zero modifikasi DOM pada Google Flow & AI Studio.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button id="sp-btn-check" class="btn-foot" style="background:#141a2e;border:1px solid #243050;color:#93c5fd;">🔍 Sinkron Status</button>
+    <button id="sp-btn-dashboard" class="btn-foot" style="background:#0284c7;border:none;color:white;">🌐 Ke Website</button>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
