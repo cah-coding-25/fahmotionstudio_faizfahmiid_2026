@@ -1,6 +1,0 @@
-FOLDER AUDIO KHUSUS (.WAV) — FAH MOTIONFORGE v1.4.0
-===================================================
-Aturan Ketat Jalur Data Audio:
-1. Hanya berkas audio asli berformat .wav (RIFF/WAVE) yang akan dibaca, divalidasi durasinya, dan diunggah otomatis ke Website FAH MotionForge sebagai Audio Adegan.
-2. Berkas HTML (download.htm), .crdownload, .tmp, atau non-audio ditolak secara otomatis.
-3. Anda dapat memilih folder ini melalui tombol "Pilih Folder Sendiri" di panel ekstensi AI Studio TTS maupun di menu "Hubungkan Folder FAH_Studio" pada Website Studio agar penyimpanan lokal, ekstensi, dan website tersinkron 100%.

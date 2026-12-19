@@ -1,8 +1,0 @@
-{
-  "name": "Remix FAH AI Video Studio",
-  "description": "Professional AI manuscript and sequential video production platform with parallel image and audio production, intelligent synchronization, multi-track timeline, and video export.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}
