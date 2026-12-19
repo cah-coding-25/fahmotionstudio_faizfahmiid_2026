@@ -1,0 +1,1017 @@
+@import "tailwindcss";
+@custom-variant light (&:where(.light, .light *));
+
+:root {
+  color-scheme: dark;
+  --fah-bg-app: #090b12;
+  --fah-bg-main: #0c0f1a;
+  --fah-bg-surface: #131728;
+  --fah-bg-elevated: #1b2038;
+  --fah-border: #334155;
+  --fah-ink: #07080d;
+  --fah-text: #f8fafc;
+  --fah-text-muted: #cbd5e1;
+  --fah-scroll-track: #0b0d17;
+  --fah-scroll-thumb: #3b4266;
+  --fah-scroll-thumb-hover: #00e5ff;
+
+  /* Neo-Brutalist Full-Color Palette Tokens */
+  --nb-yellow: #ffe500;
+  --nb-cyan: #00e5ff;
+  --nb-pink: #ff3d8b;
+  --nb-lime: #a3e635;
+  --nb-violet: #8b5cf6;
+  --nb-orange: #ff6b2b;
+  --nb-shadow-color: #000000;
+  --nb-border-color: #e2e8f0;
+  --nb-grid-dot: rgba(148, 163, 184, 0.14);
+}
+
+html.light {
+  color-scheme: light;
+  --fah-bg-app: #fffbf0;
+  --fah-bg-main: #fff8e7;
+  --fah-bg-surface: #ffffff;
+  --fah-bg-elevated: #fef0c7;
+  --fah-border: #0d0f17;
+  --fah-ink: #0d0f17;
+  --fah-text: #0d0f17;
+  --fah-text-muted: #334155;
+  --fah-scroll-track: #fef3c7;
+  --fah-scroll-thumb: #0d0f17;
+  --fah-scroll-thumb-hover: #7c3aed;
+
+  --nb-shadow-color: #0d0f17;
+  --nb-border-color: #0d0f17;
+  --nb-grid-dot: rgba(13, 15, 23, 0.11);
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+    background-color: var(--fah-bg-app);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--fah-bg-app);
+    color: var(--fah-text);
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .nb-display {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-feature-settings: 'tnum' 1;
+  }
+}
+
+/* Custom Neo-Brutalist Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--fah-scroll-track);
+  border-left: 1px solid var(--fah-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fah-scroll-thumb);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fah-scroll-thumb-hover);
+}
+
+/* Neo-Brutalist Dot Grid Canvas */
+.nb-canvas-grid {
+  background-color: var(--fah-bg-main);
+  background-image: radial-gradient(var(--nb-grid-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+/* Timeline ruler & grid lines */
+.timeline-grid {
+  background-size: 40px 100%, 200px 100%;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 229, 255, 0.22) 1px, transparent 1px);
+}
+
+html.light .timeline-grid {
+  background-image:
+    linear-gradient(to right, rgba(13, 15, 23, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(124, 58, 237, 0.2) 1px, transparent 1px);
+}
+
+/* ============================================================================
+   FULL-COLOR NEO-BRUTALISM COMPONENT SYSTEM
+   ============================================================================ */
+.nb-card {
+  background-color: var(--fah-bg-surface);
+  border: 2px solid var(--nb-border-color);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0px var(--nb-shadow-color);
+}
+
+.nb-card-sm {
+  background-color: var(--fah-bg-surface);
+  border: 2px solid var(--nb-border-color);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0px var(--nb-shadow-color);
+}
+
+.nb-card-cyan {
+  border: 2px solid #00e5ff;
+  border-radius: 10px;
+  box-shadow: 5px 5px 0px #00e5ff;
+}
+
+.nb-card-yellow {
+  border: 2px solid #ffe500;
+  border-radius: 10px;
+  box-shadow: 5px 5px 0px #ffe500;
+}
+
+.nb-card-pink {
+  border: 2px solid #ff3d8b;
+  border-radius: 10px;
+  box-shadow: 5px 5px 0px #ff3d8b;
+}
+
+.nb-card-lime {
+  border: 2px solid #a3e635;
+  border-radius: 10px;
+  box-shadow: 5px 5px 0px #a3e635;
+}
+
+.nb-card-violet {
+  border: 2px solid #8b5cf6;
+  border-radius: 10px;
+  box-shadow: 5px 5px 0px #8b5cf6;
+}
+
+html.light .nb-card-cyan,
+html.light .nb-card-yellow,
+html.light .nb-card-pink,
+html.light .nb-card-lime,
+html.light .nb-card-violet {
+  border-color: #0d0f17;
+  box-shadow: 5px 5px 0px #0d0f17;
+}
+
+/* Chunky Neo-Brutalist Tactile Switch Button */
+.nb-btn {
+  border: 2px solid var(--nb-border-color);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0px var(--nb-shadow-color);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease, filter 120ms ease;
+}
+
+html.light .nb-btn {
+  border-color: #0d0f17;
+  box-shadow: 3px 3px 0px #0d0f17;
+}
+
+.nb-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--nb-shadow-color);
+}
+
+html.light .nb-btn:hover:not(:disabled) {
+  box-shadow: 4px 4px 0px #0d0f17;
+}
+
+.nb-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--nb-shadow-color);
+}
+
+html.light .nb-btn:active:not(:disabled) {
+  box-shadow: 1px 1px 0px #0d0f17;
+}
+
+/* Global Neo-Brutalist Polish on Legacy Studio Cards & Buttons */
+main .rounded-2xl.border,
+main .rounded-xl.border {
+  border-width: 2px;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.72);
+}
+
+html.light main .rounded-2xl.border,
+html.light main .rounded-xl.border {
+  border-width: 2px;
+  border-color: #0d0f17;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0px #0d0f17;
+}
+
+/* Vivid Full-Color Solid Neo-Brutalist Surfaces (Dual-Theme Safe Ink Locks) */
+.nb-fill-yellow {
+  background-color: #ffe500 !important;
+  color: #090b10 !important;
+  border-color: #090b10 !important;
+}
+.nb-fill-yellow * {
+  color: #090b10 !important;
+}
+
+.nb-fill-cyan {
+  background-color: #00e5ff !important;
+  color: #090b10 !important;
+  border-color: #090b10 !important;
+}
+.nb-fill-cyan * {
+  color: #090b10 !important;
+}
+
+.nb-fill-lime {
+  background-color: #a3e635 !important;
+  color: #090b10 !important;
+  border-color: #090b10 !important;
+}
+.nb-fill-lime * {
+  color: #090b10 !important;
+}
+
+.nb-fill-orange {
+  background-color: #ff6b2b !important;
+  color: #090b10 !important;
+  border-color: #090b10 !important;
+}
+.nb-fill-orange * {
+  color: #090b10 !important;
+}
+
+.nb-fill-pink {
+  background-color: #ff3d8b !important;
+  color: #ffffff !important;
+  border-color: #090b10 !important;
+}
+.nb-fill-pink * {
+  color: #ffffff !important;
+}
+
+.nb-fill-violet {
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+  border-color: #090b10 !important;
+}
+.nb-fill-violet * {
+  color: #ffffff !important;
+}
+
+/* Full-Color Multi-Block Rainbow Strip (Sharp Graphic Segments, Zero Soft Fade) */
+.fah-rgb-line {
+  background: linear-gradient(
+    90deg,
+    #ff3d8b 0%,
+    #ff3d8b 16.6%,
+    #ff6b2b 16.6%,
+    #ff6b2b 33.3%,
+    #ffe500 33.3%,
+    #ffe500 50%,
+    #a3e635 50%,
+    #a3e635 66.6%,
+    #00e5ff 66.6%,
+    #00e5ff 83.3%,
+    #8b5cf6 83.3%,
+    #8b5cf6 100%
+  );
+  background-size: 200% 100%;
+  animation: fahRgbFlow 12s linear infinite;
+}
+
+@keyframes fahRgbFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.fah-rgb-border {
+  position: relative;
+  background-color: var(--fah-bg-surface);
+  border: 2.5px solid var(--nb-border-color);
+  border-radius: 10px;
+  box-shadow:
+    5px 5px 0px #00e5ff,
+    10px 10px 0px #ff3d8b;
+}
+
+html.light .fah-rgb-border {
+  background-color: #ffffff;
+  border: 2.5px solid #0d0f17;
+  box-shadow:
+    6px 6px 0px #00e5ff,
+    10px 10px 0px #0d0f17;
+}
+
+.fah-rgb-btn {
+  background-color: #7c3aed;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 4px 4px 0px #ffe500;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+html.light .fah-rgb-btn {
+  background-color: #7c3aed;
+  border: 2px solid #0d0f17;
+  color: #ffffff;
+  box-shadow: 4px 4px 0px #0d0f17;
+}
+
+.fah-rgb-btn:hover:not(:disabled) {
+  background-color: #ff3d8b;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #00e5ff;
+}
+
+html.light .fah-rgb-btn:hover:not(:disabled) {
+  background-color: #ff3d8b;
+  box-shadow: 5px 5px 0px #0d0f17;
+}
+
+.fah-rgb-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0d0f17;
+}
+
+.fah-rgb-text {
+  background: linear-gradient(90deg, #ffe500, #00e5ff, #ff3d8b, #a3e635);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fahRgbFlow 9s linear infinite;
+}
+
+html.light .fah-rgb-text {
+  background: linear-gradient(90deg, #7c3aed, #db2777, #ea580c, #0284c7);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================================
+   NEO-BRUTALIST BATTERY LOADER & GEOMETRIC PROCESS ANIMATIONS
+   ============================================================================ */
+@keyframes nbBatteryCellPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scaleY(0.84);
+  }
+}
+
+@keyframes nbEqBounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes nbGeoRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nbDlDrop {
+  0%, 100% {
+    transform: translateY(-1.5px);
+  }
+  50% {
+    transform: translateY(1.5px);
+  }
+}
+
+@keyframes nbSnipSnap {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.16) rotate(-10deg);
+  }
+}
+
+@keyframes nbHazardScroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 32px 0;
+  }
+}
+
+@keyframes nbWaveDance {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  45% {
+    transform: scaleY(1);
+  }
+  75% {
+    transform: scaleY(0.56);
+  }
+}
+
+@keyframes nbPacketHop {
+  0%, 100% {
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateY(-3px);
+    filter: brightness(1.18);
+  }
+}
+
+@keyframes nbReelTurn {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nbConveyorBeat {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+  }
+  50% {
+    transform: translateX(2px) scale(1.06);
+  }
+}
+
+.nb-battery-cell-charging {
+  animation: nbBatteryCellPulse 0.72s steps(2, end) infinite;
+}
+
+.nb-eq-bar-1 {
+  transform-origin: bottom;
+  animation: nbEqBounce 0.65s ease-in-out infinite;
+}
+
+.nb-eq-bar-2 {
+  transform-origin: bottom;
+  animation: nbEqBounce 0.65s ease-in-out 0.18s infinite;
+}
+
+.nb-eq-bar-3 {
+  transform-origin: bottom;
+  animation: nbEqBounce 0.65s ease-in-out 0.34s infinite;
+}
+
+.nb-geo-spin {
+  animation: nbGeoRotate 2.4s steps(8, end) infinite;
+}
+
+.nb-dl-bounce {
+  animation: nbDlDrop 0.85s ease-in-out infinite;
+}
+
+.nb-snip-pulse {
+  animation: nbSnipSnap 0.9s steps(2, end) infinite;
+}
+
+.nb-cinema-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #ffe500 0px,
+    #ffe500 8px,
+    #090b10 8px,
+    #090b10 16px
+  );
+  background-size: 32px 32px;
+  animation: nbHazardScroll 0.85s linear infinite;
+}
+
+.nb-wave-bar {
+  transform-origin: bottom;
+  animation: nbWaveDance 0.78s ease-in-out infinite;
+}
+
+.nb-packet-hop {
+  animation: nbPacketHop 0.6s steps(2, end) infinite;
+}
+
+.nb-reel-turn {
+  animation: nbReelTurn 2.2s steps(12, end) infinite;
+}
+
+.nb-conveyor-beat {
+  animation: nbConveyorBeat 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fah-rgb-line,
+  .fah-rgb-btn,
+  .fah-rgb-text,
+  .nb-battery-cell-charging,
+  .nb-eq-bar-1,
+  .nb-eq-bar-2,
+  .nb-eq-bar-3,
+  .nb-geo-spin,
+  .nb-dl-bounce,
+  .nb-snip-pulse,
+  .nb-cinema-stripes,
+  .nb-wave-bar,
+  .nb-packet-hop,
+  .nb-reel-turn,
+  .nb-conveyor-beat {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   LIGHT MODE ACCESSIBILITY & CONTRAST SYSTEM (NEO-BRUTALISM POP)
+   ============================================================================ */
+@layer utilities {
+  /* 1. App & Main Canvas Surfaces */
+  html.light [class~="bg-[#050608]"],
+  html.light [class~="bg-[#08090e]"],
+  html.light [class~="bg-[#090a10]"],
+  html.light [class~="bg-[#090b12]"],
+  html.light [class~="bg-[#0a0b10]"],
+  html.light [class~="bg-[#0a0b10]/95"],
+  html.light [class~="bg-[#0a0b12]"],
+  html.light [class~="bg-[#0a0c13]"],
+  html.light [class~="bg-[#0a0c14]"],
+  html.light [class~="bg-[#0b0c12]"],
+  html.light [class~="bg-[#0b0d14]"],
+  html.light [class~="bg-[#0b0d15]"],
+  html.light [class~="bg-[#0c0d14]"],
+  html.light [class~="bg-[#0c0d16]"],
+  html.light [class~="bg-[#0c0e16]"],
+  html.light [class~="bg-[#0c0e17]"] {
+    background-color: #fff8e7;
+  }
+
+  /* 2. Card, Header, Modal & Panel Surfaces */
+  html.light [class~="bg-[#0d0f18]"],
+  html.light [class~="bg-[#0d1018]"],
+  html.light [class~="bg-[#0d1222]"],
+  html.light [class~="bg-[#0e1018]"],
+  html.light [class~="bg-[#0e1018]/98"],
+  html.light [class~="bg-[#0e111b]"],
+  html.light [class~="bg-[#0f111a]"],
+  html.light [class~="bg-[#10121b]"],
+  html.light [class~="bg-[#10131e]"],
+  html.light [class~="bg-[#11131b]"],
+  html.light [class~="bg-[#11131c]"],
+  html.light [class~="bg-[#111320]"],
+  html.light [class~="bg-[#111420]"],
+  html.light [class~="bg-[#111423]"],
+  html.light [class~="bg-[#121420]"],
+  html.light [class~="bg-[#121420]/80"],
+  html.light [class~="bg-[#121422]"],
+  html.light [class~="bg-[#12192e]"],
+  html.light [class~="bg-[#131520]"],
+  html.light [class~="bg-[#131521]"],
+  html.light [class~="bg-[#131624]"],
+  html.light [class~="bg-[#131728]"],
+  html.light .bg-zinc-900 {
+    background-color: #ffffff;
+  }
+
+  /* 3. Secondary / Inset / Hover / Sub-card Surfaces */
+  html.light [class~="bg-[#141622]"],
+  html.light [class~="bg-[#141624]"],
+  html.light [class~="bg-[#141724]"],
+  html.light [class~="bg-[#151724]"],
+  html.light [class~="bg-[#151824]"],
+  html.light [class~="bg-[#151826]"],
+  html.light [class~="bg-[#151828]"],
+  html.light [class~="bg-[#15192b]"],
+  html.light [class~="bg-[#161824]"],
+  html.light [class~="bg-[#161826]"],
+  html.light [class~="bg-[#161828]"],
+  html.light [class~="bg-[#161927]"],
+  html.light [class~="bg-[#161928]"],
+  html.light [class~="bg-[#161a2a]"],
+  html.light [class~="bg-[#161a2c]"],
+  html.light [class~="bg-[#161e36]"],
+  html.light [class~="bg-[#171a28]"],
+  html.light [class~="bg-[#171a29]"],
+  html.light [class~="bg-[#171a2a]"],
+  html.light [class~="bg-[#171b2b]"],
+  html.light [class~="bg-[#171b2e]"],
+  html.light [class~="bg-[#181a26]"],
+  html.light [class~="bg-[#181a28]"],
+  html.light [class~="bg-[#181b28]"],
+  html.light [class~="bg-[#181b29]"],
+  html.light [class~="bg-[#181b2a]"],
+  html.light [class~="bg-[#181c2b]"],
+  html.light [class~="bg-[#181c2c]"],
+  html.light [class~="bg-[#181c2d]"],
+  html.light [class~="bg-[#191c2b]"],
+  html.light [class~="bg-[#1a1d2a]"],
+  html.light [class~="bg-[#1a1d2c]"],
+  html.light [class~="bg-[#1a1d2e]"],
+  html.light [class~="bg-[#1a1f31]"],
+  html.light [class~="bg-[#1b2033]"],
+  html.light [class~="bg-[#1c2032]"],
+  html.light [class~="bg-[#1c2033]"],
+  html.light [class~="bg-[#1e2130]"],
+  html.light [class~="bg-[#1f2436]"],
+  html.light [class~="bg-[#1f2540]"],
+  html.light [class~="bg-[#202334]"],
+  html.light [class~="bg-[#202436]"],
+  html.light [class~="bg-[#22263a]"],
+  html.light [class~="bg-[#23273a]"],
+  html.light [class~="bg-[#23273c]"],
+  html.light [class~="bg-[#23273d]"],
+  html.light [class~="bg-[#242a44]"],
+  html.light .bg-zinc-800,
+  html.light .bg-zinc-800\/60,
+  html.light .bg-zinc-700,
+  html.light .bg-zinc-700\/60 {
+    background-color: #fef3c7;
+  }
+
+  /* Crisp Neo-Brutalist Inputs */
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    border-width: 2px;
+  }
+
+  html.light input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  html.light select,
+  html.light textarea {
+    background-color: #ffffff;
+    color: #0d0f17;
+    border-color: #0d0f17;
+    border-width: 2px;
+  }
+
+  html.light option {
+    background-color: #ffffff;
+    color: #0d0f17;
+  }
+
+  /* 4. Tinted Accent Card Backgrounds -> Crisp Saturated Pastels */
+  html.light [class~="bg-[#0b080d]"],
+  html.light [class~="bg-[#0f0a10]"],
+  html.light [class~="bg-[#120d14]"],
+  html.light [class~="bg-[#140e14]"],
+  html.light .bg-purple-950,
+  html.light .bg-purple-950\/30,
+  html.light .bg-purple-950\/40,
+  html.light .bg-purple-950\/50,
+  html.light .bg-purple-950\/60,
+  html.light .bg-purple-950\/70 {
+    background-color: #ede9fe;
+  }
+
+  html.light .bg-indigo-950,
+  html.light .bg-indigo-950\/35,
+  html.light .bg-indigo-950\/40,
+  html.light .bg-indigo-950\/60,
+  html.light .bg-indigo-950\/70,
+  html.light .bg-indigo-950\/80 {
+    background-color: #dbeafe;
+  }
+
+  html.light [class~="bg-[#0e161c]"],
+  html.light .bg-emerald-950,
+  html.light .bg-emerald-950\/20,
+  html.light .bg-emerald-950\/30,
+  html.light .bg-emerald-950\/40,
+  html.light .bg-emerald-950\/50,
+  html.light .bg-emerald-950\/60,
+  html.light .bg-emerald-950\/70 {
+    background-color: #dcfce7;
+  }
+
+  html.light .bg-cyan-950,
+  html.light .bg-cyan-950\/60,
+  html.light .bg-cyan-900\/60 {
+    background-color: #cffafe;
+  }
+
+  html.light .bg-amber-950,
+  html.light .bg-amber-950\/35,
+  html.light .bg-amber-950\/60 {
+    background-color: #fef08a;
+  }
+
+  html.light [class~="bg-[#191418]"],
+  html.light .bg-red-950,
+  html.light .bg-red-950\/40,
+  html.light .bg-red-950\/50,
+  html.light .bg-red-950\/60,
+  html.light .bg-red-950\/80,
+  html.light .bg-rose-950,
+  html.light .bg-rose-950\/35 {
+    background-color: #ffe4e6;
+  }
+
+  /* 5. Strong Ink Borders in Light Mode */
+  html.light [class*="border-[#1"],
+  html.light [class*="border-[#2"],
+  html.light [class*="border-[#3"],
+  html.light .border-zinc-800,
+  html.light .border-zinc-700,
+  html.light .border-zinc-600 {
+    border-color: #0d0f17;
+  }
+
+  html.light [class*="divide-[#"] > :not(:last-child) {
+    border-color: #0d0f17;
+  }
+
+  html.light .border-purple-800\/40,
+  html.light .border-purple-700\/40,
+  html.light .border-purple-700\/50,
+  html.light .border-purple-500\/30,
+  html.light .border-purple-500\/40,
+  html.light .border-emerald-800\/40,
+  html.light .border-emerald-700\/40,
+  html.light .border-emerald-700\/50,
+  html.light .border-emerald-900\/60,
+  html.light .border-emerald-500\/40,
+  html.light .border-indigo-800\/40,
+  html.light .border-indigo-700\/40,
+  html.light .border-indigo-700\/50,
+  html.light .border-indigo-500\/40,
+  html.light .border-amber-800\/40,
+  html.light .border-amber-700\/40,
+  html.light .border-amber-500\/45,
+  html.light .border-red-800\/40,
+  html.light .border-red-800\/50,
+  html.light .border-red-700\/40,
+  html.light .border-red-700\/50,
+  html.light .border-red-700\/60,
+  html.light .border-red-900\/30,
+  html.light .border-red-900\/40,
+  html.light .border-rose-900\/40,
+  html.light .border-rose-500\/40,
+  html.light .border-cyan-800\/40,
+  html.light .border-cyan-700\/40,
+  html.light .border-cyan-700\/50 {
+    border-color: #0d0f17;
+  }
+
+  /* 6. Primary & Secondary Text Contrast on Light Surfaces */
+  html.light .text-white,
+  html.light .text-zinc-100,
+  html.light .text-zinc-200 {
+    color: #0d0f17;
+  }
+
+  html.light .text-zinc-300 {
+    color: #1e293b;
+  }
+
+  html.light .text-zinc-400 {
+    color: #334155;
+  }
+
+  html.light .text-zinc-500,
+  html.light .text-zinc-600 {
+    color: #475569;
+  }
+
+  html.light .text-purple-200,
+  html.light .text-purple-300,
+  html.light .text-purple-400,
+  html.light .text-violet-400 {
+    color: #5b21b6;
+  }
+
+  html.light .text-emerald-200,
+  html.light .text-emerald-300,
+  html.light .text-emerald-400 {
+    color: #047857;
+  }
+
+  html.light .text-indigo-100,
+  html.light .text-indigo-200,
+  html.light .text-indigo-200\/90,
+  html.light .text-indigo-300,
+  html.light .text-indigo-400 {
+    color: #3730a3;
+  }
+
+  html.light .text-amber-100,
+  html.light .text-amber-200,
+  html.light .text-amber-300,
+  html.light .text-amber-400 {
+    color: #92400e;
+  }
+
+  html.light .text-cyan-300,
+  html.light .text-cyan-400 {
+    color: #0e7490;
+  }
+
+  html.light .text-blue-400 {
+    color: #1d4ed8;
+  }
+
+  html.light .text-red-200,
+  html.light .text-red-300,
+  html.light .text-red-400 {
+    color: #991b1b;
+  }
+
+  html.light .text-rose-100,
+  html.light .text-rose-200,
+  html.light .text-rose-300,
+  html.light .text-rose-300\/90,
+  html.light .text-rose-400 {
+    color: #9f1239;
+  }
+
+  /* 7. Preserve Crisp White Text Inside Solid Colored Buttons, Active Timeline Clips & Dark Monitors */
+  html.light .bg-purple-600,
+  html.light .bg-purple-500,
+  html.light .bg-purple-700,
+  html.light .bg-purple-700\/80,
+  html.light .bg-purple-900,
+  html.light .bg-purple-900\/60,
+  html.light .bg-purple-900\/70,
+  html.light .bg-purple-900\/80,
+  html.light .bg-indigo-600,
+  html.light .bg-indigo-500,
+  html.light .bg-indigo-700\/80,
+  html.light .bg-indigo-900\/55,
+  html.light .bg-indigo-900\/60,
+  html.light .bg-emerald-600,
+  html.light .bg-emerald-500,
+  html.light .bg-red-600,
+  html.light .bg-red-600\/80,
+  html.light .bg-red-900,
+  html.light .bg-red-900\/60,
+  html.light .bg-red-900\/70,
+  html.light .bg-red-900\/80,
+  html.light .bg-amber-600,
+  html.light .bg-teal-700\/85,
+  html.light .bg-gradient-to-r,
+  html.light .bg-gradient-to-br,
+  html.light .fah-rgb-btn,
+  html.light .studio-monitor-dark,
+  html.light .studio-keep-white {
+    color: #ffffff;
+  }
+
+  html.light .bg-purple-600 *,
+  html.light .bg-purple-500 *,
+  html.light .bg-purple-700 *,
+  html.light .bg-purple-700\/80 *,
+  html.light .bg-purple-900 *,
+  html.light .bg-purple-900\/60 *,
+  html.light .bg-purple-900\/70 *,
+  html.light .bg-purple-900\/80 *,
+  html.light .bg-indigo-600 *,
+  html.light .bg-indigo-500 *,
+  html.light .bg-indigo-700\/80 *,
+  html.light .bg-indigo-900\/55 *,
+  html.light .bg-indigo-900\/60 *,
+  html.light .bg-emerald-600 *,
+  html.light .bg-emerald-500 *,
+  html.light .bg-red-600 *,
+  html.light .bg-red-600\/80 *,
+  html.light .bg-red-900 *,
+  html.light .bg-red-900\/60 *,
+  html.light .bg-red-900\/70 *,
+  html.light .bg-red-900\/80 *,
+  html.light .bg-amber-600 *,
+  html.light .bg-teal-700\/85 *,
+  html.light .bg-gradient-to-r *,
+  html.light .bg-gradient-to-br *,
+  html.light .fah-rgb-btn *,
+  html.light .studio-monitor-dark .text-white,
+  html.light .studio-keep-white * {
+    color: #ffffff;
+  }
+
+  html.light .bg-indigo-900\/55 {
+    background-color: #4f46e5;
+    border-color: #0d0f17;
+  }
+
+  html.light .bg-purple-900\/60 {
+    background-color: #7c3aed;
+    border-color: #0d0f17;
+  }
+
+  html.light .bg-black {
+    background-color: #090b10;
+    color: #ffffff;
+  }
+
+  html.light .bg-black\/70,
+  html.light .bg-black\/75 {
+    background-color: rgba(9, 11, 16, 0.85);
+    color: #ffffff;
+  }
+
+  html.light .bg-black\/70 *,
+  html.light .bg-black\/75 * {
+    color: #ffffff;
+  }
+
+  /* 8. Hover State Contrast Protection in Light Mode */
+  html.light [class*="hover:bg-[#"]:hover,
+  html.light .hover\:bg-zinc-800:hover,
+  html.light .hover\:bg-zinc-700:hover {
+    background-color: #fde68a;
+  }
+
+  html.light [class*="hover:border-[#"]:hover {
+    border-color: #0d0f17;
+  }
+
+  html.light .hover\:bg-purple-900:hover,
+  html.light .hover\:bg-purple-900\/70:hover,
+  html.light .hover\:bg-purple-900\/80:hover {
+    background-color: #ddd6fe;
+  }
+
+  html.light .hover\:bg-emerald-900:hover,
+  html.light .hover\:bg-emerald-900\/60:hover,
+  html.light .hover\:bg-emerald-900\/70:hover {
+    background-color: #bbf7d0;
+  }
+
+  html.light .hover\:bg-indigo-900\/40:hover {
+    background-color: #c7d2fe;
+  }
+
+  html.light .hover\:bg-red-900:hover,
+  html.light .hover\:bg-red-900\/60:hover,
+  html.light .hover\:bg-red-900\/70:hover,
+  html.light .hover\:bg-red-900\/80:hover,
+  html.light .hover\:bg-red-950:hover,
+  html.light .hover\:bg-rose-950:hover {
+    background-color: #fecdd3;
+  }
+
+  html.light .hover\:text-white:hover,
+  html.light .hover\:text-zinc-100:hover,
+  html.light .hover\:text-zinc-200:hover,
+  html.light .hover\:text-zinc-300:hover {
+    color: #0d0f17;
+  }
+
+  html.light .hover\:text-purple-400:hover {
+    color: #5b21b6;
+  }
+
+  html.light .hover\:text-indigo-300:hover {
+    color: #3730a3;
+  }
+
+  html.light .hover\:text-red-300:hover,
+  html.light .hover\:text-red-400:hover {
+    color: #991b1b;
+  }
+
+  html.light .bg-purple-600:hover,
+  html.light .bg-purple-600:hover *,
+  html.light .bg-emerald-600:hover,
+  html.light .bg-emerald-600:hover *,
+  html.light .bg-indigo-600:hover,
+  html.light .bg-indigo-600:hover *,
+  html.light .bg-red-600:hover,
+  html.light .bg-red-600:hover *,
+  html.light .bg-amber-600:hover,
+  html.light .bg-amber-600:hover *,
+  html.light .bg-gradient-to-r:hover,
+  html.light .bg-gradient-to-r:hover *,
+  html.light .fah-rgb-btn:hover,
+  html.light .fah-rgb-btn:hover * {
+    color: #ffffff;
+  }
+}

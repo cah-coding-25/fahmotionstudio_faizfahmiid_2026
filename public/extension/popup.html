@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>FAH MotionForge</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 372px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #090b12;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+      color: #f8fafc;
+      margin: 0;
+      padding: 0 12px 12px 12px;
+    }
+    .nb-rgb-strip {
+      height: 5px;
+      margin: 0 -12px 10px -12px;
+      background: linear-gradient(
+        90deg,
+        #ff3d8b 0% 16.6%,
+        #ff6b2b 16.6% 33.3%,
+        #ffe500 33.3% 50%,
+        #a3e635 50% 66.6%,
+        #00e5ff 66.6% 83.3%,
+        #8b5cf6 83.3% 100%
+      );
+      border-bottom: 2px solid #000000;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #131728;
+      border: 2px solid #f8fafc;
+      border-radius: 8px;
+      box-shadow: 4px 4px 0px #00e5ff;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .badge-logo {
+      width: 26px; height: 26px; border-radius: 5px;
+      object-fit: cover; display: block;
+      border: 2px solid #ffe500;
+      box-shadow: 2px 2px 0px #000;
+    }
+    .title { font-size: 13px; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; }
+    .version {
+      font-size: 10px;
+      color: #090b10;
+      background: #ffe500;
+      border: 2px solid #090b10;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 900;
+      box-shadow: 2px 2px 0px #000;
+    }
+    .card {
+      background: #121626;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 4px 4px 0px #000000;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .card-cyan { border-color: #00e5ff; box-shadow: 4px 4px 0px #00e5ff; }
+    .card-yellow { border-color: #ffe500; box-shadow: 4px 4px 0px #ffe500; }
+    .card-lime { border-color: #a3e635; box-shadow: 4px 4px 0px #a3e635; }
+    .card-pink { border-color: #ff3d8b; box-shadow: 4px 4px 0px #ff3d8b; }
+    .card-violet { border-color: #8b5cf6; box-shadow: 4px 4px 0px #8b5cf6; }
+
+    .card-title {
+      font-size: 10px; font-weight: 900; color: #ffe500;
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 7px;
+    }
+    .action-btn, .btn-pick, .res-btn {
+      transition: transform 90ms ease, box-shadow 90ms ease;
+    }
+    .action-btn {
+      width: 100%; padding: 8px 10px; border-radius: 6px;
+      font-size: 11px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      border: 2px solid #090b10;
+      box-shadow: 3px 3px 0px #000000;
+      margin-bottom: 7px;
+    }
+    .action-btn:hover, .btn-pick:hover, .res-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+    .action-btn:active, .btn-pick:active, .res-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+    .action-btn:last-child { margin-bottom: 0; }
+    .btn-current { background: #a3e635; color: #090b10; border-color: #090b10; box-shadow: 3px 3px 0px #00e5ff; }
+    .btn-flow { background: #8b5cf6; color: #ffffff; border-color: #ffffff; box-shadow: 3px 3px 0px #ffe500; }
+    .btn-aistudio { background: #00e5ff; color: #090b10; border-color: #090b10; box-shadow: 3px 3px 0px #ff3d8b; }
+    .btn-studio { background: #1e243b; color: #f8fafc; border-color: #e2e8f0; }
+
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 0; font-size: 11px; border-bottom: 1.5px solid #262e4a;
+    }
+    .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .status-badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1.5px solid #090b10;
+      box-shadow: 2px 2px 0px #000000;
+    }
+    .status-online { background: #a3e635; color: #090b10; }
+    .status-offline { background: #ff3d8b; color: #ffffff; }
+
+    .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .res-btn {
+      padding: 7px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 900;
+      cursor: pointer; border: 2px solid #475569; background: #090b12; color: #cbd5e1;
+      box-shadow: 2px 2px 0px #000000;
+    }
+    .res-btn.active {
+      background: #ffe500;
+      border-color: #090b10;
+      color: #090b10;
+      box-shadow: 3px 3px 0px #00e5ff;
+    }
+
+    .folder-input {
+      width: 100%; background: #080a10; border: 2px solid #475569;
+      border-radius: 5px; padding: 6px 8px; font-size: 10.5px; color: #00e5ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700;
+      box-sizing: border-box; outline: none;
+      margin-top: 3px; margin-bottom: 7px;
+    }
+    .folder-input:focus { border-color: #ffe500; }
+
+    .btn-pick {
+      width: 100%; padding: 6.5px 8px; background: #1c2238; border: 2px solid #cbd5e1;
+      color: #f8fafc; border-radius: 6px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 2px 2px 0px #000000;
+    }
+  </style>
+</head>
+<body>
+  <div class="nb-rgb-strip"></div>
+
+  <div class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="FAH MotionForge" class="badge-logo" />
+      <div class="title">FAH MOTIONFORGE</div>
+    </div>
+    <div class="version">v1.4.0</div>
+  </div>
+
+  <!-- Tab Aktif Saat Ini (Side Panel Native) -->
+  <div id="active-tab-card" class="card card-lime" style="display: none;">
+    <div id="active-tab-title" class="card-title" style="color: #a3e635;">TAB AKTIF</div>
+    <button id="btn-dock-current-tab" class="action-btn btn-current">
+      <span id="btn-dock-current-label">Buka Side Panel Samping (Aman)</span>
+    </button>
+  </div>
+
+  <!-- Tautan Website Real-Time -->
+  <div class="card card-cyan">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <span class="card-title" style="margin: 0; color: #00e5ff;">Link Website Studio</span>
+      <span id="bridge-status" class="status-badge status-offline">Belum Terhubung</span>
+    </div>
+    <input id="studio-url-input" class="folder-input" type="text" placeholder="https://my-website-studio.vercel.app" />
+    <div class="res-grid">
+      <button id="btn-save-studio-url" class="btn-pick" style="background: #00e5ff; color: #090b10; border-color: #090b10; font-weight: 900;">Hubungkan Link</button>
+      <button id="btn-open-studio" class="btn-pick" style="background: #ffe500; color: #090b10; border-color: #090b10; font-weight: 900;">Buka Website</button>
+    </div>
+    <div id="link-hint" style="font-size: 9.5px; color: #cbd5e1; margin-top: 6px; font-weight: 600;">
+      Otomatis menyambung real-time saat website FAH MotionForge dibuka.
+    </div>
+  </div>
+
+  <!-- Navigasi Panel Google & Side Panel Native -->
+  <div class="card card-violet">
+    <div class="card-title" style="color: #c4b5fd;">Buka Tab &amp; Side Panel Aman</div>
+    <button id="btn-open-aistudio" class="action-btn btn-aistudio">Buka AI Studio TTS + Side Panel</button>
+    <button id="btn-open-flow" class="action-btn btn-flow">Buka Google Flow + Side Panel</button>
+  </div>
+
+  <!-- Pengaturan Resolusi Google Flow -->
+  <div class="card card-yellow">
+    <div class="card-title">Resolusi Unduhan Google Flow</div>
+    <div class="res-grid">
+      <button id="btn-res-1k" class="res-btn active">1K (Default)</button>
+      <button id="btn-res-2k" class="res-btn">2K (Upscale)</button>
+    </div>
+  </div>
+
+  <!-- Sakelar Otomasi & Status Tab -->
+  <div class="card">
+    <div class="row">
+      <span style="font-weight: 800;">Otomasi Antrean</span>
+      <div style="display: flex; align-items: center; gap: 7px;">
+        <span id="badge-master-switch" class="status-badge status-online">AKTIF</span>
+        <input type="checkbox" id="master-switch" checked style="width: 17px; height: 17px; cursor: pointer; accent-color: #a3e635;" />
+      </div>
+    </div>
+    <div class="row">
+      <span style="font-weight: 700;">Tab AI Studio TTS</span>
+      <span id="aistudio-status" class="status-badge status-offline">Belum Terbuka</span>
+    </div>
+    <div class="row">
+      <span style="font-weight: 700;">Tab Google Flow</span>
+      <span id="flow-status" class="status-badge status-offline">Belum Terbuka</span>
+    </div>
+  </div>
+
+  <!-- Folder Unduhan Lokal -->
+  <div class="card card-pink">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+      <div class="card-title" style="margin: 0; color: #ff85b3;">Folder Simpan FAH_Studio</div>
+      <button id="btn-reset-folders" style="background: #1c2238; border: 1.5px solid #cbd5e1; border-radius: 4px; color: #ffe500; font-size: 9.5px; font-weight: 800; cursor: pointer; padding: 2px 6px;">↺ Reset</button>
+    </div>
+    <input type="file" id="picker-img-hidden" webkitdirectory directory style="display: none;" />
+    <input type="file" id="picker-aud-hidden" webkitdirectory directory style="display: none;" />
+
+    <div style="margin-bottom: 8px;">
+      <div style="font-size: 10px; font-weight: 800; color: #f8fafc;">Folder Audio (AI Studio):</div>
+      <input id="aud-folder" class="folder-input" type="text" placeholder="fah-motionforge-v1.4.0/FAH_Studio/audio" />
+      <button id="btn-pick-aud" class="btn-pick">Pilih Folder Ekstensi / FAH_Studio</button>
+    </div>
+
+    <div>
+      <div style="font-size: 10px; font-weight: 800; color: #f8fafc;">Folder Gambar (Flow):</div>
+      <input id="img-folder" class="folder-input" type="text" placeholder="fah-motionforge-v1.4.0/FAH_Studio/gambar" />
+      <button id="btn-pick-img" class="btn-pick">Pilih Folder Ekstensi / FAH_Studio</button>
+    </div>
+
+    <div style="font-size: 9.5px; color: #cbd5e1; margin-top: 6px; line-height: 1.35;">
+      Otomatis masuk ke folder <b style="color: #ffe500;">FAH_Studio</b> di dalam paket ekstensi tanpa tercecer.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
